@@ -10,7 +10,7 @@ export class CartPage {
   constructor(page: Page) {
     this.page = page;
     this.pageTitle = page.locator('[data-test="title"]');
-    this.cartItems = page.locator('[data-test="cart-item"]');
+    this.cartItems = page.locator('[data-test="inventory-item"]');
     this.continueShoppingButton = page.locator('[data-test="continue-shopping"]');
     this.checkoutButton = page.locator('[data-test="checkout"]');
   }

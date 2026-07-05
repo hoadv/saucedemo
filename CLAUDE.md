@@ -48,3 +48,5 @@ test-data/       users.ts (USERS, PRODUCTS, ERROR_MESSAGES constants)
 - `problem_user` has broken images and broken sort — do NOT use for happy-path tests
 - Cart badge element is removed from DOM (not just hidden) when cart count = 0
 - Cart resets automatically after checkout finishes
+- Cart is NOT cleared by logout — it persists (localStorage-backed) across logout/re-login; only "Reset App State" clears it
+- The hamburger "Open Menu" control's real clickable element (`#react-burger-menu-btn`) has no `data-test` attribute and overlays/intercepts clicks on the `[data-test="open-menu"]` img beneath it — `InventoryPage.openMenu()` uses `{ force: true }` to work around this site defect

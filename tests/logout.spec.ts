@@ -11,7 +11,7 @@ test.describe('Logout', () => {
     await expect(loggedInPage.locator('[data-test="login-button"]')).toBeVisible();
   });
 
-  test('cart is not persisted after logout and re-login', async ({ loggedInPage }) => {
+  test('cart is persisted after logout and re-login', async ({ loggedInPage }) => {
     const inventoryPage = new InventoryPage(loggedInPage);
     await inventoryPage.addToCartBySlug('sauce-labs-backpack');
     await expect(inventoryPage.cartBadge).toHaveText('1');
@@ -25,6 +25,6 @@ test.describe('Logout', () => {
     await loggedInPage.waitForURL('**/inventory.html');
 
     const freshInventoryPage = new InventoryPage(loggedInPage);
-    await expect(freshInventoryPage.cartBadge).not.toBeVisible();
+    await expect(freshInventoryPage.cartBadge).toHaveText('1');
   });
 });

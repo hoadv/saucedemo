@@ -77,7 +77,9 @@ export class InventoryPage {
   }
 
   async openMenu() {
-    await this.menuButton.click();
+    // Site bug: the clickable overlay button has no data-test attribute and
+    // intercepts pointer events on the [data-test="open-menu"] img beneath it.
+    await this.menuButton.click({ force: true });
   }
 
   async logout() {
